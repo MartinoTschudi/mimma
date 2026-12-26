@@ -1,0 +1,38 @@
+@font-face{font-family:"League Gothic";src:url(caratteri/league-gothic-latin-400-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Old Standard TT";src:url(caratteri/old-standard-tt-latin-400-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Old Standard TT";font-style:italic;src:url(caratteri/old-standard-tt-latin-400-italic.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Old Standard TT";font-weight:700;src:url(caratteri/old-standard-tt-latin-700-normal.woff2) format("woff2");font-display:block}
+:root{--carta:#EFEDE6;--ink:#17181C;--rosso:#E4342B;--giallo:#FFC629;--acqua:#12A5B0;--fondo:#0A2540;--titoli:"League Gothic",Impact,"Arial Narrow",sans-serif;--testo:"Old Standard TT","Times New Roman",serif}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--fondo);color:var(--ink);font-family:var(--testo)}
+#palco{position:absolute;left:50%;top:50%;transform-origin:50% 50%}
+.scena,.strato,#sipario{position:absolute;left:0;top:0;width:100%;height:100%}
+.scena{display:none}.scena.viva{display:block}
+.rit,.pupazzo,.titolo,.lettere,.foglio,.abs{position:absolute}
+.rit svg,.pupazzo svg{position:absolute;display:block;overflow:visible}
+.titolo{display:flex;flex-direction:column;align-items:flex-start;white-space:nowrap;font-family:var(--titoli);line-height:1;text-transform:uppercase}
+.titolo.dx{align-items:flex-end}.titolo.cx{align-items:center}
+.riga{padding:.1em .24em .07em;position:relative}
+.lettere{display:flex;align-items:center;white-space:nowrap}
+.lettere span{display:block;line-height:1;padding:.1em .16em .08em;margin-right:.04em}
+.foglio{background:var(--carta)}
+#sipario{pointer-events:none;z-index:900}
+.telo{position:absolute;visibility:hidden}
+button,a{font:inherit;color:inherit;touch-action:manipulation}
+.timbro{appearance:none;border:0;cursor:pointer;background:var(--rosso);color:#fff;font-family:var(--titoli);font-size:58px;line-height:1;text-transform:uppercase;padding:18px 34px 14px;text-decoration:none;display:inline-block;border:6px solid #111216;border-radius:18px;box-shadow:0 8px 0 #111216}
+.timbro:hover{background:#C4251D}
+.timbro.chiaro{background:var(--ink)}.timbro.chiaro:hover{background:#33353d}
+:focus-visible{outline:4px solid #17181C;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.timbro:active{translate:0 6px;box-shadow:0 2px 0 #111216}
+.timbro:focus-visible{outline:6px solid #fff;outline-offset:4px;box-shadow:0 8px 0 #111216}
+#comandi{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;gap:4px;align-items:center;background:var(--carta);padding:6px 8px;opacity:0;transition:opacity .2s;border-radius:4px;box-shadow:3px 4px 0 rgba(10,20,25,.35)}
+#comandi.visibili,#comandi:focus-within{opacity:1}
+#comandi button{appearance:none;border:0;background:none;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;border-radius:3px}
+#comandi button:hover{background:#d9d6cc}
+#comandi button.testo{width:auto;padding:0 14px;font-family:var(--titoli);font-size:23px;text-transform:uppercase;background:var(--rosso);color:#fff}
+#comandi button.testo:hover{background:#C4251D}
+#comandi svg{width:24px;height:24px;fill:var(--ink)}
+#comandi[hidden]{display:none}
+.solo-voce{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+noscript{position:fixed;inset:0;display:grid;place-items:center;background:var(--carta);font-size:28px;padding:40px;text-align:center;z-index:99}
+@media (prefers-reduced-motion:reduce){#comandi{transition:none}}

@@ -1,7 +1,7 @@
 /* Scena 2: il viaggio. Tutto il mondo è in "unità bus" (D.bus a scala 1, strada a y 382); mondo = zoom della cinepresa. */
 Storia.scena({ id: 'bus', titolo: 'Il viaggio in autobus', durata: 19, musica: 'viaggio', fermi: [1.5, 3.8, 6.4, 8.6, 13.5, 16.7], colori: ['#FF2E3F', '#FFD21F', '#1E9BFF'],
 costruisci({ el, tl, C, D, T, F, P, W, H, mimma, strato, ogni, suono }) {
-const TB = T.bus, { K, L, INK, R } = D, U = P ? 1.6 : 1.2, SUOLO = P ? 1430 : 840, CX = P ? 588 : 592, n = C.n1;
+const TB = T.bus, { K, L, INK, R } = D, U = P ? 1.6 : 1.2, SUOLO = P ? 1430 : 840, CX = P ? 562 : 592, n = C.n1;
 const st = { t: 0 }, cam = { z: 1, x: CX, y: 0 }; tl.fromTo(st, { t: 0 }, { t: 19, duration: 19, ease: 'none' }, 0);
 const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), k = (t, a, b) => cl((t - a)/(b - a)), li = x => x*x*(3 - 2*x), sm = (t, a, b) => li(k(t, a, b)), fra = (t, a, b) => t >= a && t < b;
 const back = x => { const c = 1.9; x -= 1; return 1 + (c + 1)*x*x*x + c*x*x; };
@@ -119,7 +119,7 @@ const mucca = rit(vicino, 0, 0, 300, 236, D.mucca(), { z: 3 });
 const tunnel = rit(galleria, 0, -1500, 5200, 3400, `<rect x="0" width="5200" height="3400" fill="#0B0D14" ${K}/>${Array.from({ length: 17 }, (_, i) => `<rect x="${i%2 ? -26 : 0}" y="${i*200}" width="${i%2 ? 176 : 150}" height="200" fill="${i%2 ? '#C3CAD8' : '#8D97AB'}" ${K}/>`).join('')}`);
 const buio = strato(1, occhi); buio.style.cssText += 'width:1180px;height:350px';
 const insegna = rit(buio, 0, 0, 1180, 60, `<text data-nb x="350" y="22" font-family="League Gothic" font-size="58" fill="#FFB31A">72</text><text data-nb x="782" y="22" text-anchor="end" font-family="League Gothic" font-size="58" fill="#FFB31A">? ? ?</text>`);
-const paia = [[70, 104, 1.3], [350, 96, 1.6], [520, 98, 1.5], [690, 110, 1.3], [P ? 776 : 850, -70, 1.3], [1010, 100, 1.3]].map(([x, y, s], i) => rit(buio, x, y, 74, 40, `<g transform="scale(${s})"><circle data-nb cx="16" cy="18" r="15" fill="#fff"/><circle data-nb cx="54" cy="18" r="15" fill="#fff"/><circle data-nb cx="20" cy="18" r="7" fill="${INK}"/><circle data-nb cx="58" cy="18" r="7" fill="${INK}"/>${i === 1 ? '<path data-nb d="M-7 18a23 22 0 1 0 46 0a23 22 0 1 0-46 0M39 14q-2-6-8-6M33 18a23 22 0 1 0 46 0a23 22 0 1 0-46 0" fill="none" stroke="#FFB31A" stroke-width="4"/>' : ''}</g>`));
+const paia = [[70, 104, 1.3], [350, 96, 1.6], [520, 98, 1.5], [690, 110, 1.3], [P ? 690 : 850, P ? -116 : -70, 1.3], [1010, 100, 1.3]].map(([x, y, s], i) => rit(buio, x, y, 74, 40, `<g transform="scale(${s})"><circle data-nb cx="16" cy="18" r="15" fill="#fff"/><circle data-nb cx="54" cy="18" r="15" fill="#fff"/><circle data-nb cx="20" cy="18" r="7" fill="${INK}"/><circle data-nb cx="58" cy="18" r="7" fill="${INK}"/>${i === 1 ? '<path data-nb d="M-7 18a23 22 0 1 0 46 0a23 22 0 1 0-46 0M39 14q-2-6-8-6M33 18a23 22 0 1 0 46 0a23 22 0 1 0-46 0" fill="none" stroke="#FFB31A" stroke-width="4"/>' : ''}</g>`));
 /* ---------- tabellone a palette ---------- */
 const bw = P ? 820 : 740, bh = P ? 252 : 138, ex = P ? 40 : 822, ey = P ? 56 : 20, ph = P ? 160 : 88, lh = P ? 60 : 32, bd = document.createElement('div'); bd.className = 'abs';
 bd.style.cssText = `left:${ex}px;top:${ey}px;width:${bw}px;height:${bh}px;z-index:50;background:#0B63CE;border:6px solid ${INK};border-radius:16px;font-family:"League Gothic";line-height:1;white-space:nowrap;color:#fff;transform-origin:50% -200px`; el.append(bd);
@@ -136,7 +136,7 @@ let ultimaVoce = ''; const scrivi = (e, s) => { if (e.textContent !== s) e.textC
 const mv = (e, x, y, r = 0, s = 1, s2 = s) => { e.style.transform = `translate(${n(x)}px,${n(y)}px) rotate(${n(r)}deg) scale(${s.toFixed(3)},${s2.toFixed(3)})`; }, vis = (e, v) => { const d = v ? '' : 'none'; if (e.style.display !== d) e.style.display = d; };
 const bolla = (e, t, a, b, x, y) => { const v = fra(t, a, b); vis(e, v); if (v) mv(e, x, y, 2*Math.sin(t*9), t < a + .22 ? Math.max(.05, back(k(t, a, a + .22))) : 1 - .95*k(t, b - .12, b)); };
 const arco = (t, a, b, x0, y0, x1, y1, h) => { const q = k(t, a, b); return [x0 + (x1 - x0)*q, y0 + (y1 - y0)*q - h*4*q*(1 - q)]; };
-const J = P ? 200 : 84;
+const J = P ? 200 : 84, TX = P ? 676 : 846, TY = P ? -138 : -92;
 const salto = t => t < 12.6 || t > 14.7 ? 0 : t < 13 ? HB*li(k(t, 12.6, 13)) : t < 14.2 ? (q => HB*(1 - q) + J*4*q*(1 - q))(k(t, 13, 14.2)) : 34*Math.abs(Math.sin(k(t, 14.2, 14.7)*Math.PI*2))*(1 - k(t, 14.2, 14.7));
 const galla = t => sm(t, 13.05, 13.35)*(1 - sm(t, 13.95, 14.2));
 ogni(() => {
@@ -170,12 +170,12 @@ ogni(() => {
   vis(pI, fra(t, 7.7, 9.6)); mv(pI, 500, 86 + (1 - back(k(t, 7.8, 8.05)))*120 + sm(t, 9.35, 9.55)*130 + bal(3)*.4, 0 + 4*Math.sin(t*12)*fra(t, 8.1, 8.9), .94);
   vis(pM, t > 7.3); mv(pM, cambiati ? 517 : 679, 72 + (1 - back(k(t, 7.3, 7.55)))*110 + bal(4) + giu*56 - g*14, ro(4) + g*18, .84); vis(om, t > 11);
   mv(autista, 0, bal(5)*.5 - g*10, ro(5)*.5); vis(biglietto, fra(t, 8.1, 9.35));
-  vis(tettoP, t > 7.32 && t < 19); const [tx, ty] = t < 7.8 ? arco(t, 7.32, 7.8, 654, 40, 806, -92, 90) : [806, -92]; mv(tettoP, tx + (P ? -46 : 40), ty - g*66 + bal(2), ro(2)*1.6 + g*200*0 + 360*k(t, 7.32, 7.8) + 360*li(k(t, 13.05, 14.15)), .92);
+  vis(tettoP, t > 7.32 && t < 19); const [tx, ty] = t < 7.8 ? arco(t, 7.32, 7.8, 654, 40, TX, TY, 90) : [TX, TY]; mv(tettoP, tx, ty - g*66 + bal(2), ro(2)*1.6 + g*200*0 + 360*k(t, 7.32, 7.8) + 360*li(k(t, 13.05, 14.15)), .92);
   const cs = t < 16.1 ? 0 : back(k(t, 16.1, 16.4)); ct.setAttribute('transform', `translate(20 78) scale(${Math.max(.001, cs).toFixed(3)}) rotate(${n(4*Math.sin(t*6))}) translate(-20 -78)`); ct.style.display = cs ? '' : 'none';
   bolla(fBig, t, 8, 9.35, 0, 0);
   /* papere all'inseguimento, poi saltano dentro */
   corsa.forEach((q, i) => {
-    let a = -1, X, Y, rr; const meta = [420, 610, 240][i];
+    let a = -1, X, Y, rr; const meta = (P ? [470, 640, 300] : [420, 610, 240])[i];
     if (fra(t, 1.9, 4.9) && !(i < 2 && t > 4.12 + i*.14)) {
       const c = P ? 250 : -160, e0 = c - 170 - i*120; X = e0 + (meta - e0)*sm(t, 1.9 + i*.12, 3.4 + i*.1); if (i === 2) X -= 900*sm(t, 4.3, 4.9); Y = 296 - 16*Math.abs(Math.sin(t*15 + i*1.2)); rr = 8*Math.sin(t*15 + i*1.2);
       const s = 3.72 + i*.14; if (i < 2 && t > s) { [X, Y] = arco(t, s, s + .4, meta, 296, [494, 654][i], 82, 100); rr = 360*k(t, s, s + .4); } a = 1;
@@ -185,9 +185,9 @@ ogni(() => {
   });
   bolla(fQua, t, 2.7, 3.7, P ? 420 : 330, 205);
   /* mucca: guarda, poi parte al galoppo e sale */
-  const mu = fra(t, 5.05, 7.32); vis(mucca, mu);
-  if (mu) { const fermo = 1330 - (via(t) - via(5.05)), q = sm(t, 5.5, 5.95), gal = sm(t, 5.8, 6.1); let X = fermo*(1 - q) + 590*q, Y = 198 - gal*18*Math.abs(Math.sin(t*13)), rr = gal*6*Math.sin(t*13), s = .95; if (t > 6.9) { [X, Y] = arco(t, 6.9, 7.32, 590, 198, 600, 20, 60); rr = -20*k(t, 6.9, 7.1); s = .95 - .5*k(t, 6.95, 7.32); } mv(mucca, X, Y, rr, s); }
-  bolla(fMuu, t, 5.95, 6.9, 420, 222);
+  const MX = P ? 535 : 590, mu = fra(t, 5.05, 7.32); vis(mucca, mu);
+  if (mu) { const fermo = 1330 - (via(t) - via(5.05)), q = sm(t, 5.5, 5.95), gal = sm(t, 5.8, 6.1); let X = fermo*(1 - q) + MX*q, Y = 198 - gal*18*Math.abs(Math.sin(t*13)), rr = gal*6*Math.sin(t*13), s = .95; if (t > 6.9) { [X, Y] = arco(t, 6.9, 7.32, MX, 198, 600, 20, 60); rr = -20*k(t, 6.9, 7.1); s = .95 - .5*k(t, 6.95, 7.32); } mv(mucca, X, Y, rr, s); }
+  bolla(fMuu, t, 5.95, 6.9, P ? 365 : 420, 222);
   /* galleria: tutto nero, restano gli occhi */
   vis(tunnel, t > 16.8); mv(tunnel, 1700 - 3300*k(t, 16.85, 17.5), 0); const nero = t > 17.3; vis(occhi, nero); if (nero) { mv(buio, bx, by - Math.abs(Math.sin(t*8.5))*9*ball); paia.forEach((e, i) => { const b = (t*1.1 + i*.37)%1, su = k(t, 17.32 + i*.06, 17.4 + i*.06); mv(e, 0, 0, 0, 1, Math.max(.06, su*(b > .9 ? .08 : 1))); }); insegna.style.opacity = Math.floor(t*6)%5 === 4 ? .35 : 1; }
   /* tabellone */
@@ -211,7 +211,7 @@ volto(14.55, F.cena); va(14.7, { ...SALUTA, testa: 5 }); va(15.8, { ...GIU, test
 va(16.25, { ...S(1, 30, -288) }, .3); va(16.7, { testa: -5 }, .15); va(16.9, { testa: 5 }, .2, 'sine.inOut');
 /* cinepresa */
 const zoom = (t, z, x, d = .45, y = 0) => tl.to(cam, { z, x, y, duration: d, ease: 'power2.inOut' }, t);
-zoom(7.75, P ? 1.12 : 1.2, P ? 570 : 560, .45, P ? 0 : 92); zoom(9.35, 1, CX);
+zoom(7.75, P ? 1.1 : 1.12, P ? 548 : 575, .45, P ? 0 : 44); zoom(9.35, 1, CX);
 zoom(12.9, P ? .94 : 1, CX, .4); zoom(14.2, 1, CX, .3);
 /* ---------- titoli ---------- */
 const tit = (r, a, b, stili, da, vv, ty, td) => { const uno = r.length < 2, e = C.titolo(r, { in: el, x: P ? 450 : 60, y: ty || (P ? 338 : uno ? 34 : 18), dim: td ? td : P ? (uno ? 150 : 96) : (uno ? 116 : 80), stili, lato: P ? 'cx' : '' }); C.arriva(tl, e, a, { da }); if (b) C.via(tl, e, b, { a: vv }); };

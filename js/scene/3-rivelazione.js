@@ -19,7 +19,7 @@ costruisci({ el, tl, P, W, H, C, D, T, F, mimma, strato, ogni, suono }) {
   const scossa = (e, t, f = 1) => { const q = [[-26,18],[22,-20],[-18,-12],[14,14],[-8,6],[0,0]]; q.forEach(([x, y], i) => tl.to(e, { x: x*f, y: y*f, duration: .055, ease: 'none' }, t + i*.055)); };
 
   /* ------------------------------------------------------------ 1. il palco buio */
-  const buio = strato(1), dw = P ? 760 : 640, dh = P ? 1060 : 690, suolo = P ? 1330 : 770, dy = suolo - dh, cy = suolo - dh*.45, R2 = dw/2;
+  const buio = strato(1), an = P ? 190 : 140, dw = P ? 760 : 640, dh = P ? 1060 : 690, suolo = P ? 1330 : 770, dy = suolo - dh, cy = suolo - dh*.45, R2 = dw/2;
   const pieghe = (x, w, v) => `<path d="M${x} 0H${x+w}C${x+w+v*30} ${H*.6} ${x+w-v*20} ${H} ${x+w+v*20} ${H+1400}H${x}Z" fill="#E01B38" ${K}/>${[.25,.5,.75].map(k => `<path d="M${x+w*k} 0C${x+w*k+v*18} ${H*.6} ${x+w*k-v*10} ${H} ${x+w*k+v*8} ${H+1400}" ${L}/>`).join('')}`;
   C.ritaglio({ in: buio, x: -700, y: -700, w: W+1400, h: H+1400, z: 0, disegno: `<rect width="${W+1400}" height="${H+1400}" fill="#1D4FA8"/>${Array.from({ length: 16 }, (_, i) => `<path data-nb d="M${i*(W+1400)/16+40} 0V${suolo+700}" stroke="#17408C" stroke-width="22"/>`).join('')}<rect x="-10" y="${suolo+700}" width="${W+1420}" height="1500" fill="#C9702E" ${K}/>${[60,140,240,360].map(y => `<path d="M0 ${suolo+700+y}H${W+1400}" ${L}/>`).join('')}` });
   /* cornice di pietra e vano luminoso */
@@ -28,7 +28,7 @@ costruisci({ el, tl, P, W, H, C, D, T, F, mimma, strato, ogni, suono }) {
   C.ritaglio({ in: buio, x: cx-dw/2-60, y: dy-60, w: dw+120, h: dh+60, z: 1, disegno: `<g>${vano(60, '#E3B768')}</g><path d="${conci}" ${L}/><g transform="translate(60 60)">${vano(0, '#FFF6B8')}</g>` });
   const anta = s => { const w = dw/2, a = s ? `M0 0C${w*.55} 0 ${w} ${w*.45} ${w} ${w}V${dh}H0Z` : `M${w} 0C${w*.45} 0 0 ${w*.45} 0 ${w}V${dh}H${w}Z`, m = x => s ? w-x : x;
     const cern = y => `<path d="M${m(0)} ${y-26}H${m(w*.55)}C${m(w*.7)} ${y-50} ${m(w*.86)} ${y-26} ${m(w*.74)} ${y}C${m(w*.86)} ${y+26} ${m(w*.7)} ${y+50} ${m(w*.55)} ${y+26}H${m(0)}Z" fill="#39435E" ${K}/>${[.12,.32,.52].map(k => `<circle data-nb cx="${m(w*k)}" cy="${y}" r="8" fill="#AEB9D6" stroke="${INK}" stroke-width="4"/>`).join('')}`;
-    return `<path d="${a}" fill="#D2561B" ${K}/><path d="M${w*.25} ${w*.45}V${dh}M${w*.5} ${w*.2}V${dh}M${w*.75} ${w*.2}V${dh}" ${L}/>${cern(w*1.05)}${cern(dh-110)}<circle cx="${m(w-52)}" cy="${dh*.6}" r="34" fill="none" stroke="${INK}" stroke-width="24"/><circle data-nb cx="${m(w-52)}" cy="${dh*.6}" r="34" fill="none" stroke="#FFC21A" stroke-width="12"/><circle cx="${m(w-52)}" cy="${dh*.6-36}" r="15" fill="#FFC21A" ${K}/>`; };
+    return `<path d="${a}" fill="#D2561B" ${K}/><path d="M${w*.25} ${w*.45}V${dh}M${w*.5} ${w*.2}V${dh}M${w*.75} ${w*.2}V${dh}" ${L}/>${cern(w*1.05)}${cern(dh-110)}<circle cx="${m(w-an)}" cy="${dh*.65}" r="34" fill="none" stroke="${INK}" stroke-width="24"/><circle data-nb cx="${m(w-an)}" cy="${dh*.65}" r="34" fill="none" stroke="#FFC21A" stroke-width="12"/><circle cx="${m(w-an)}" cy="${dh*.65-36}" r="15" fill="#FFC21A" ${K}/>`; };
   const ante = [0, 1].map(s => C.ritaglio({ in: buio, x: cx - (s ? 0 : dw/2), y: dy, w: dw/2, h: dh, z: 2, origine: s ? '100% 60%' : '0% 60%', disegno: anta(s) }));
   [0, 1].forEach(s => C.ritaglio({ in: buio, x: s ? (P ? W-70 : W-190) : -700, y: -700, w: P ? 770 : 890, h: H+1400, z: 9, disegno: s ? `<g transform="translate(${P ? 770 : 890} 0) scale(-1 1)">${pieghe(0, P ? 770 : 890, 1)}</g>` : pieghe(0, P ? 770 : 890, 1) }));
   /* vapore che striscia fuori da sotto le porte */
@@ -53,8 +53,8 @@ costruisci({ el, tl, P, W, H, C, D, T, F, mimma, strato, ogni, suono }) {
   suono(.55, 'quack', { volume: .5 }); tl.fromTo(rullo, { rotation: 0 }, { rotation: -6, duration: .09, yoyo: true, repeat: 3, immediateRender: false }, .5);
 
   /* conto alla rovescia, sempre più grande; a ogni numero la porta prende un colpo da dentro */
-  const TT = [.8, 1.95, 2.6, 3.25], DIM = P ? [190, 300, 400, 520] : [130, 210, 280, 350], ST = ['bianco', 'giallo', 'giallo', 'rosso'];
-  X.attesa.forEach((q, i) => { const c = C.titolo([q], { in: el, x: cx, y: (P ? 440 : 205) - DIM[i]*.55, dim: DIM[i], stili: [ST[i]], lato: 'cx', z: 40 }), t = TT[i]; C.arriva(tl, c, t, { da: 'botto', d: .16 }); tl.set(c, { autoAlpha: 0 }, i < 3 ? TT[i+1] - (i ? .06 : .3) : B);
+  const TT = [.8, 1.95, 2.6, 3.25], DIM = P ? [190, 300, 380, 450] : [130, 200, 235, 265], ST = ['bianco', 'giallo', 'giallo', 'rosso'];
+  X.attesa.forEach((q, i) => { const c = C.titolo([q], { in: el, x: cx, y: (P ? 420 : 190) - DIM[i]*.55, dim: DIM[i], stili: [ST[i]], lato: 'cx', z: 40 }), t = TT[i]; C.arriva(tl, c, t, { da: 'botto', d: .16 }); tl.set(c, { autoAlpha: 0 }, i < 3 ? TT[i+1] - (i ? .06 : .3) : B);
     tl.to(c, { scale: 1.06, duration: .5, ease: 'none' }, t + .17); suono(t + .16, i ? 'tamburo' : 'boing', { tono: 1 - i*.1 });
     if (i) { const f = i*.022; ante.forEach((a, s) => { tl.to(a, { scaleX: 1-f*1.6, scaleY: 1+f*.4, rotation: (s ? 1 : -1)*i*.5, duration: .07 }, t+.15); tl.to(a, { scaleX: 1-f*.35, scaleY: 1, rotation: 0, duration: .4, ease: 'elastic.out(1.2,.3)' }, t+.22); }); scossa(buio, t+.15, .25*i);
       tl.to(m1.posa, { y: `-=${16+i*16}`, bS: 40+i*16, bD: -30-i*10, duration: .12, ease: 'power2.out' }, t+.17); tl.to(m1.posa, { y: suolo + (P ? 85 : 50), bS: 8, bD: -8, duration: .16, ease: 'power2.in' }, t+.29); } });
@@ -74,10 +74,10 @@ costruisci({ el, tl, P, W, H, C, D, T, F, mimma, strato, ogni, suono }) {
   ogni(t => gsap.set(raggi, { rotation: t*16 }), 60);
   vedi(lampo, B, 5.92); tl.set(buio, { autoAlpha: 0 }, B + .62);
   /* Mimma sparata in aria dal vapore */
-  const volo = strato(3); const m2 = mimma({ in: volo, z: 1, scala: ms, posa: { x: cx, y: suolo, faccia: F.risata, bS: 140, aS: 20, bD: -140, aD: -20, cS: 30, cD: -30, gS: 30, gD: -10 } }); vedi(volo, B, B + .95); tl.set(m1.posa, { y: 5000 }, B);
+  const volo = strato(4); const m2 = mimma({ in: volo, z: 1, scala: ms*(P ? 1.15 : 1.4), posa: { x: cx, y: suolo, faccia: F.risata, bS: 140, aS: 20, bD: -140, aD: -20, cS: 30, cD: -30, gS: 30, gD: -10 } }); vedi(volo, B, B + .95); tl.set(m1.posa, { y: 5000 }, B);
   gsap.set(volo, { transformOrigin: `${cx}px ${suolo - 330*ms}px` }); tl.to(volo, { y: -(P ? 1650 : 1050), rotation: 420, duration: .8, ease: 'power1.in' }, B + .04);
   /* nuvole di vapore verso chi guarda */
-  const nubi = strato(4); vedi(nubi, B, 5.6);
+  const nubi = strato(3); vedi(nubi, B, 5.6);
   for (let i = 0; i < 14; i++) { const a = rad(i*360/14 + r0.tra(-9, 9)), d = Math.hypot(W, H)*.95, e = C.ritaglio({ in: nubi, x: cx-95, y: (P ? 800 : 460)-50, w: 190, h: 100, disegno: vapore(i%3 ? '#fff' : '#D8F8FF') });
     gsap.set(e, { scale: .2 }); tl.to(e, { x: Math.cos(a)*d, y: Math.sin(a)*d, scale: r0.tra(4, 6), rotation: r0.tra(-60, 60), duration: r0.tra(.8, 1.25), ease: 'power1.in' }, B + (i%4)*.06); }
 
@@ -87,7 +87,7 @@ costruisci({ el, tl, P, W, H, C, D, T, F, mimma, strato, ogni, suono }) {
   C.arriva(tl, tit, 4.42, { da: 'botto', d: .24, passo: .2 }); C.arriva(tl, sot, 4.98, { da: 'basso', d: .4 }); suono(4.66, 'botto'); suono(4.7, 'tada'); suono(5, 'pop');
   const colpo = 4.66; scossa(lampo, colpo, 1.6); scossa(nubi, colpo, 1.2); if (P) scossa(lampo, colpo+.33, 1.2);
   tl.to(gt, { scale: 1.05, duration: .12, yoyo: true, repeat: 1 }, P ? 4.88 : 4.68); gsap.set(gt, { transformOrigin: `50% ${ty}px` });
-  const ks = P ? .42 : .5; tl.to(sot, { scale: P ? 1.5 : 1.15, transformOrigin: '50% 0%', duration: .4 }, 5.7); tl.to(gt, { scale: ks, x: P ? 0 : -430, y: (P ? 44 : 22) - ty, duration: .5, ease: 'back.inOut(1.3)' }, 5.62);
+  const ks = P ? .38 : .5; tl.to(sot, { scale: P ? 1.5 : 1.15, transformOrigin: '50% 0%', duration: .4 }, 5.7); tl.to(gt, { scale: ks, x: P ? 0 : -430, y: (P ? 24 : 22) - ty, duration: .5, ease: 'back.inOut(1.3)' }, 5.62);
 
   /* onda di vapore che copre e scopre la volta */
   const sm = r => { let d = '', n = 14, p = (W+1400)/n; for (let i = 0; i < n; i++) d += `a${p/2} ${r} 0 0 1 ${n1(p)} 0`; return d; }, vh = H + 1400;
@@ -150,7 +150,7 @@ costruisci({ el, tl, P, W, H, C, D, T, F, mimma, strato, ogni, suono }) {
   for (let i = 0; i < 12; i++) { const a = rad(-160 + i*12.7), d = r0.tra(260, 430)*(P ? 1.2 : 1), e = C.ritaglio({ in: mondo, x: cx-20, y: G.acq-60, w: 40, h: 50, z: 5, disegno: goccia(20) }); gsap.set(e, { scale: 0 }); tl.set(e, { scale: r0.tra(.8, 1.7) }, E + .06); tl.to(e, { x: Math.cos(a)*d*1.2, duration: .9, ease: 'none' }, E + .06); tl.to(e, { y: Math.sin(a)*d, rotation: Math.cos(a)*70, duration: .4, ease: 'power2.out' }, E + .06); tl.to(e, { y: 260, rotation: Math.cos(a)*180, duration: .5, ease: 'power2.in' }, E + .46); }
 
   /* le papere fanno surf */
-  const S0 = 9.75, so = strato(10, mondo), ks2 = P ? 1.5 : 1.2, gs = C.ritaglio({ in: so, x: 0, y: G.acq2 + (P ? 50 : 120), w: 1, h: 1, origine: '0 0', disegno: `<path d="M-760 60C-560 40-420-60-250-160C-110-240 70-250 130-150C168-84 110-30 60-60C84-104 30-134-10-96C-40-50 40 40 220 60Z" fill="#22DDE6" ${K}/><path data-nb d="M-600 40C-440 0-330-80-220-134M-420 40C-300 0-200-60-110-150M-220 40C-160 10-110-30-70-90" fill="none" stroke="#B9FBFF" stroke-width="11" stroke-linecap="round"/><path d="M-120-206C-90-252-30-246-14-226C20-258 78-240 88-204C130-204 160-168 146-138C150-108 118-92 104-108C98-160 30-196-30-184C-66-178-100-184-120-206Z" fill="#fff" ${K}/>` });
+  const S0 = 9.75, so = strato(10, mondo), ks2 = P ? 1.5 : 1.2, gs = C.ritaglio({ in: so, x: 0, y: G.acq2 + (P ? 60 : 165), w: 1, h: 1, origine: '0 0', disegno: `<path d="M-760 60C-560 40-420-60-250-160C-110-240 70-250 130-150C168-84 110-30 60-60C84-104 30-134-10-96C-40-50 40 40 220 60Z" fill="#22DDE6" ${K}/><path data-nb d="M-600 40C-440 0-330-80-220-134M-420 40C-300 0-200-60-110-150M-220 40C-160 10-110-30-70-90" fill="none" stroke="#B9FBFF" stroke-width="11" stroke-linecap="round"/><path d="M-120-206C-90-252-30-246-14-226C20-258 78-240 88-204C130-204 160-168 146-138C150-108 118-92 104-108C98-160 30-196-30-184C-66-178-100-184-120-206Z" fill="#fff" ${K}/>` });
   const sPap = [[-60, -236, 1.15, '#FFD21F'], [-250, -166, 1, '#FF8FC0'], [-420, -84, .85, '#FFD21F']].map(([x, y, s, c], i) => { const e = C.ritaglio({ in: gs, x: x-75, y: y-104, w: 150, h: 130, z: 2, origine: '50% 90%', disegno: `<path d="M-14 108C30 126 130 122 172 88C176 122 120 142 74 140C30 140 0 128-14 108Z" fill="${['#FF2E3F','#FFD21F','#7A3BFF'][i] === '#7A3BFF' ? '#FF7A00' : ['#FF2E3F','#FFD21F'][i]}" ${K}/><g transform="translate(150 0) scale(-1 1)">${D.papera(c)}</g>` }); gsap.set(e, { scale: s }); ogni(t => gsap.set(e, { rotation: 10 - i*8 + 9*Math.sin(t*7+i*2), y: 9*Math.sin(t*8+i) }), 60); return e; });
   gsap.set(gs, { x: -420, scale: ks2, autoAlpha: 0 }); tl.set(gs, { autoAlpha: 1 }, S0); tl.fromTo(gs, { x: -420 }, { x: W + 1000, duration: P ? 1.75 : 2, ease: 'none', immediateRender: false }, S0); tl.to(gs, { y: -30, duration: .25, yoyo: true, repeat: 7, ease: 'sine.inOut' }, S0);
   suono(S0, 'splash', { volume: .6 }); [.2, .6, 1].forEach((t, i) => suono(S0 + t, 'quack', { tono: 1 + i*.15, volume: .7 }));

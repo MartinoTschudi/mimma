@@ -119,7 +119,7 @@ costruisci({ el, tl, P, W, H, C, D, T, F, mimma, ogni, suono }) {
 
   /* papere al lavoro */
   const nuoto = (c, z, sotto, sopra) => { const a = nodo(0, 0, 1, z), b = nodo(0, 0, S, 1, a), e = dis(b, `<g transform="translate(-74 -108)">${papera(c, sotto, sopra)}</g>`); return { a, e }; };
-  const cam1 = nuoto('#FFD21F', 25, '', `<path d="M50 70L30 58V84ZM50 70L70 58V84Z" fill="#FF2E3F" ${K}/><path d="M92 74L128 66L124 106L98 104Z" fill="#fff" ${K}/><path d="M22 4H104L94 16H32Z" fill="#C9D3E6" ${K}/>`);
+  const cam1 = nuoto('#FFFFFF', 25, '', `<path d="M50 70L30 58V84ZM50 70L70 58V84Z" fill="#FF2E3F" ${K}/><path d="M92 74L128 66L124 106L98 104Z" fill="#1E9BFF" ${K}/><path d="M22 4H104L94 16H32Z" fill="#C9D3E6" ${K}/>`);
   const te = dis(nodo(-10*S, -104*S, 1, 3, cam1.a), `<g transform="scale(1.05) translate(0 -10)">${bicchiere}</g>`);
   const corr = nuoto('#FF9ACB', 28, '', '');
   const ladra = nuoto('#7BE495', 27, '', `<path data-nb d="M36 30C48 18 72 20 86 32L84 42C74 38 70 50 58 50C46 50 44 40 36 40Z" fill="${INK}"/><circle data-nb cx="58" cy="37" r="9" fill="#fff"/><circle data-nb cx="55" cy="37" r="5" fill="${INK}"/><path d="M84 34L104 24L100 38L112 46L86 42Z" fill="${INK}" ${K}/>`);
@@ -127,7 +127,7 @@ costruisci({ el, tl, P, W, H, C, D, T, F, mimma, ogni, suono }) {
   const vasca = nuoto('#FFD21F', 11, '', `<path d="M36 28C38 0 80 0 86 30C70 22 52 22 36 28Z" fill="#FF3E8A" ${K}/>`);
 
   /* parole */
-  const tt = C.titolo(T.tetto.titolo, { in: el, x: P ? 450 : 1130, y: P ? 96 : 44, dim: P ? [150, 158] : [128, 136], stili: ['giallo', 'nero'], lato: 'cx', z: 70 });
+  const tt = C.titolo(T.tetto.titolo, { in: el, x: P ? 412 : 1088, y: P ? 96 : 44, dim: P ? [150, 158] : [128, 136], stili: ['giallo', 'nero'], lato: 'cx', z: 70 });
   C.arriva(tl, tt, .55, { da: 'alto' }); C.via(tl, tt, 4.05, { a: 'alto' });
   const bolla = (txt, x, y, t0, t1, tx, ty, base) => { const e = dis(nodo(x, y, 1, 80), fumetto(txt, P ? 86 : 70, tx, ty, base)); return { e, t0, t1 }; };
   const B = T.tetto.battute, bolle = P

@@ -31,7 +31,7 @@ costruisci({ el, tl, P, W, H, C, D, T, F, mimma, strato, ogni, suono }) {
 
   /* misure dei due formati */
   const M = P ? { cx: 450, cy: 760, pav: 1516, bx: 40, by: 556, bw: 820, bh: 566, funi: [548, 862], m0: { x: 270, y: 1562, s: 1.14 }, m1: { x: 704, y: 566, s: .7 }, papY: 1484, papX: [152, 304, 456, 608], pap0: 662, can: [[4, 1436], [746, 1436]] }
-              : { cx: 1000, cy: 420, pav: 806, bx: 620, by: 40, bw: 940, bh: 392, funi: [700, 1480], m0: { x: 330, y: 876, s: .94 }, m1: { x: 350, y: 876, s: .74 }, papY: 792, papX: [690, 868, 1046, 1224], pap0: 150, can: [[6, 746], [1444, 746]] };
+              : { cx: 1000, cy: 420, pav: 806, bx: 620, by: 40, bw: 940, bh: 392, funi: [700, 1480], m0: { x: 330, y: 876, s: .94 }, m1: { x: 340, y: 876, s: .655 }, papY: 792, papX: [690, 868, 1046, 1224], pap0: 150, can: [[6, 746], [1444, 746]] };
 
   /* sfondo: raggi e palco */
   const raggi = rit({ x: M.cx, y: M.cy, w: 10, h: 10, z: 0, origine: '0 0', disegno: D.raggi('#FF2E3F', '#FF7A00', 14, 2400) });
@@ -84,11 +84,11 @@ costruisci({ el, tl, P, W, H, C, D, T, F, mimma, strato, ogni, suono }) {
   const tromba = `<path d="M20 50L-26 32" stroke="${INK}" stroke-width="17"/><path d="M20 50L-26 32" stroke="#FFD21F" stroke-width="7"/><path d="M-22 32L-52-4L-62 46Z" fill="#FFD21F" ${K}/>`;
   const tamburo = `<path d="M26 66H124V116H26Z" fill="#FF2E3F" ${K}/><ellipse cx="75" cy="66" rx="49" ry="13" fill="#fff" ${K}/><path d="M34 80L52 112L75 82L98 112L118 80" ${L}/>`;
   const piatti = `<ellipse cx="6" cy="78" rx="12" ry="36" transform="rotate(-16 6 78)" fill="#FFD21F" ${K}/><ellipse cx="34" cy="80" rx="12" ry="36" transform="rotate(14 34 80)" fill="#FFD21F" ${K}/>`;
-  const zampe = `<path d="M62 108V130H44M92 108V130H74" fill="none" stroke="#FF7A00" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const zampe = `<path d="M62 108V130H44M92 108V130H74" fill="none" stroke="#111216" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 108V130H44M92 108V130H74" fill="none" stroke="#FFB000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
   const banda = M.papX.map((x, i) => { const g = html('abs', `left:${x}px;top:${M.papY - 26}px;width:150px;height:134px;z-index:${i ? 11 : 16}`), c = html('abs', 'left:0;top:0;width:150px;height:134px;transform-origin:50% 100%', '', g); C.ritaglio({ in: c, w: 150, h: 134, disegno: `${zampe}${D.papera(['#FFD21F', '#fff', '#FF9EC4', '#7DE0FF'][i])}${turb}${['', tromba, tamburo, piatti][i]}` }); return { g, c }; });
   const bacch = C.ritaglio({ in: banda[0].c, w: 150, h: 134, disegno: bast, origine: '10px 66px' });
   ogni(q => banda.forEach(({ c }, i) => { const a = Math.abs(S(q*4.4 + i*.8)); if (i || q > 3.9) gsap.set(c, { y: -16*a, scaleY: .94 + .08*a, rotation: 4*S(q*2.2 + i) }); else gsap.set(c, { y: 0, scaleY: 1, rotation: 14*S(q*9) }); gsap.set(bacch, { rotation: q > 3.9 ? 22*S(q*8.8) : 0 }); }), 60);
-  banda.slice(1).forEach(({ g }, i) => { tl.set(g, { y: 340 }, 0); tl.to(g, { y: 0, duration: .4, ease: 'back.out(1.8)' }, .4 + i*.12); });
+  banda.slice(1).forEach(({ g }, i) => { tl.set(g, { y: 340 }, 0); tl.to(g, { y: 0, duration: .4, ease: 'back.out(1.8)' }, P && !i ? 3.05 : .4 + i*.12); });
   /* la prima arriva attaccata alla corda, poi il buono la spedisce nella banda */
   const p0 = banda[0].g, dx = M.funi[0] - M.papX[0] - 66, dy = M.pap0 - M.papY; tl.set(bacch, { visibility: 'hidden' }, 0); tl.set(bacch, { visibility: 'visible' }, 3.75);
   const fune = rit({ x: M.funi[0] - 10, y: -1700, w: 20, h: 1700 + M.pap0 + 60, z: 10, disegno: `<path d="M10 0V${1690+M.pap0+50}" stroke="${INK}" stroke-width="20" stroke-linecap="round"/><path d="M10 0V${1690+M.pap0+50}" stroke="#FFC261" stroke-width="9" stroke-dasharray="22 8"/>` });
@@ -98,16 +98,16 @@ costruisci({ el, tl, P, W, H, C, D, T, F, mimma, strato, ogni, suono }) {
   tl.to(p0, { scaleY: .5, scaleX: 1.35, transformOrigin: '50% 100%', duration: .08 }, FT + .72); tl.to(p0, { scaleY: 1, scaleX: 1, duration: .5, ease: 'elastic.out(1.2,.4)' }, FT + .8);
 
   /* Mimma alla sbarra: tira, resta appesa, vola via, ritorna */
-  const contM = strato(31, mondo), { m0, m1 } = M, m = mimma({ in: contM, z: 1, abito: 'accappatoio', scala: m0.s, posa: { x: m0.x, y: m0.y, turbante: 1, faccia: F.sorriso, bS: 150, bD: -150, aS: 0, aD: 0 } }), q0 = m.posa;
-  contM.style.transformOrigin = `${m1.x}px ${m1.y}px`;
+  const contM = strato(31, mondo), { m0, m1 } = M, m = mimma({ in: contM, z: 1, abito: 'accappatoio', scala: m0.s, posa: { x: m0.x, y: m0.y, turbante: 1, faccia: F.sorriso, bS: 140, bD: -140, aS: 0, aD: 0 } }), q0 = m.posa;
+  contM.style.pointerEvents = 'none'; contM.style.transformOrigin = `${m1.x}px ${m1.y}px`;
   const barra = C.ritaglio({ in: contM, x: -210, y: -10, w: 420, h: 20, z: 0, origine: '210px 10px', disegno: `<path d="M210 -2600V10" stroke="${INK}" stroke-width="20"/><path d="M210 -2600V10" stroke="#FFC261" stroke-width="9" stroke-dasharray="22 8"/><rect x="0" y="-4" width="420" height="28" rx="14" fill="#8A2BD9" ${K}/>` });
-  ogni(q => { barra.style.visibility = q < 3.3 ? 'visible' : 'hidden'; gsap.set(barra, { x: q0.x, y: q0.y - 20*q0.scala - 522*q0.scala*q0.sy, scale: q0.scala*.9, rotation: q0.rot }); });
+  ogni(q => { barra.style.visibility = q < 3.3 ? 'visible' : 'hidden'; gsap.set(barra, { x: q0.x, y: q0.y - 20*q0.scala - 500*q0.scala*q0.sy, scale: q0.scala*.9, rotation: q0.rot }); });
   const G = (o, d, a, ease = 'power2.out') => tl.to(q0, { ...o, duration: d, ease }, a);
-  G({ sy: .86, sx: 1.07, testa: 7 }, .16, .5); G({ sy: 1, sx: 1, testa: -4 }, .16, .7);
-  G({ sy: .84, sx: 1.08, testa: 8 }, .14, .9); G({ y: m0.y - (P ? 170 : 80), sy: 1.06, sx: .97, testa: -6 }, .2, 1.05);
+  G({ sy: .86, sx: 1.07, testa: 2 }, .16, .5); G({ sy: 1, sx: 1, testa: -4 }, .16, .7);
+  G({ sy: .84, sx: 1.08, testa: 2 }, .14, .9); G({ y: m0.y - (P ? 170 : 80), sy: 1.06, sx: .97, testa: -6 }, .2, 1.05);
   tl.set(q0, { fase: 0 }, 0); G({ passo: 1.5 }, .1, 1.05); G({ fase: 2.5 }, .55, 1.08, 'none'); G({ passo: 0 }, .08, 1.6);
   G({ y: m0.y, sy: .84, sx: 1.08 }, .18, 1.62, 'power2.in'); G({ sy: 1, sx: 1, testa: 0 }, .2, 1.8);
-  tl.set(q0, { faccia: F.risata }, 1.95); G({ testa: 11, rot: 3 }, .2, 2);
+  tl.set(q0, { faccia: F.risata }, 1.95); G({ testa: 5, rot: 3 }, .2, 2);
   G({ sy: .8, sx: 1.1, testa: 0, rot: 0 }, .22, 2.34); G({ y: -760, sy: 1.16, sx: .92, cS: 14, cD: -14, gS: 14, gD: -10 }, .3, FT - .26, 'power2.in');
   tl.set(q0, { scala: m1.s, x: m1.x, sx: .95, sy: 1.12 }, 3.35); G({ y: m1.y, cS: 0, cD: 0, gS: 0, gD: 0 }, .3, 3.86, 'power2.in');
   G({ sy: .74, sx: 1.16 }, .08, 4.16); G({ sy: 1, sx: 1 }, .55, 4.24, 'elastic.out(1.2,.4)'); G({ saluto: .8 }, .3, 4.4);

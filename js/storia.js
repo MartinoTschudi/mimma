@@ -42,8 +42,10 @@ function quadro(t, forza) {
   s.ogni60.forEach(fn => fn(lt));
 }
 function suoni(a, b) { if (!window.Suono || b <= a || b - a > .5) return; S.forEach(s => s.suoni.forEach(q => { const t = s.inizio + q.t; if (t > a && t <= b) Suono.suona(q.nome, q.o); })); }
+/* ritmo di ogni scena: quanto corre rispetto ai tempi scritti nel suo file */
+const RITMO = { casa: 1.5, bus: 1.85, rivelazione: 1.3, tetto: 1.65, finale: 1.5 };
 function battito(_, dt) {
-  const t = master.time();
+  const t = master.time(), r = RITMO[S[scenaA(t)].d.id] || 1; if (master.timeScale() !== r) master.timeScale(r);
   if (master.paused()) { if (!fermoUtente && !Storia.ferma) ozio += Math.min(dt, 100)/1000; }
   else {
     if (!passato && attesa >= 0 && t >= attesa) { master.pause(attesa); }
